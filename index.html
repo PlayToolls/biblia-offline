@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bíblia Sagrada Offline com Leitor de Voz | Mensagem de Fé Diária</title>
+<meta name="description" content="Bíblia completa Almeida Corrigida Fiel no seu Android: 66 livros, 100% offline, sem propagandas, sem login e com leitor de voz em português. Leia ou ouça a Palavra onde estiver.">
+<meta name="theme-color" content="#07142e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Bíblia Sagrada Offline com Leitor de Voz">
+<meta property="og:description" content="Leia ou ouça a Bíblia completa, sem internet e sem propagandas.">
+<meta property="og:image" content="assets/biblia-hero.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{
+  --noite:#07142e; --noite-2:#0c1f45; --noite-3:#12295c;
+  --ouro:#e8b44a; --ouro-claro:#ffd97a; --creme:#fff8ea; --papel:#fdf6e3;
+  --texto:#f4f1e6; --texto-suave:#c9d2ea; --escuro:#1a2340; --escuro-suave:#4a5578;
+  --raio:20px; --sombra:0 18px 45px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--noite);color:var(--texto);font-size:19px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ouro-claro);outline-offset:3px;border-radius:6px}
+.pular{position:absolute;left:-999px;top:0;background:var(--ouro);color:#20160a;
+  padding:.7rem 1.1rem;border-radius:0 0 12px 0;font-weight:700;z-index:60}
+.pular:focus{left:0}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.18;font-weight:700}
+h2{font-size:clamp(1.9rem,5.4vw,2.7rem);text-align:center;margin-bottom:.6rem}
+.sub{text-align:center;color:var(--texto-suave);max-width:680px;margin:0 auto 2.4rem;font-size:1.08rem}
+section{padding:4.2rem 0}
+.ouro{color:var(--ouro-claro)}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:40;background:rgba(7,20,46,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,180,74,.25)}
+.topo .wrap{display:flex;align-items:center;gap:.8rem;padding:.65rem 0}
+.topo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--ouro)}
+.topo .marca{font-family:Georgia,serif;font-size:1.12rem;line-height:1.2}
+.topo .marca small{display:block;font-family:inherit;font-size:.78rem;color:var(--texto-suave)}
+.topo .btn{margin-left:auto}
+
+/* botões */
+.btn{display:inline-block;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro));
+  color:#2a1c05;font-weight:800;text-decoration:none;text-align:center;
+  padding:1rem 1.9rem;border-radius:999px;font-size:1.08rem;line-height:1.3;
+  box-shadow:0 10px 26px rgba(232,180,74,.35);border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn.pequeno{padding:.6rem 1.25rem;font-size:.98rem}
+.btn.grande{font-size:1.22rem;padding:1.15rem 2.4rem;width:100%}
+@media(min-width:640px){.btn.grande{width:auto}}
+
+/* abertura */
+.hero{padding:3rem 0 4rem;background:
+  radial-gradient(900px 480px at 50% -10%,#1d3a7d 0%,transparent 60%),
+  linear-gradient(180deg,var(--noite-2),var(--noite))}
+.hero .wrap{display:grid;gap:2.2rem;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+.selo{display:inline-block;background:rgba(232,180,74,.16);color:var(--ouro-claro);
+  border:1px solid rgba(232,180,74,.55);border-radius:999px;
+  padding:.35rem 1rem;font-size:.95rem;font-weight:700;margin-bottom:1.1rem}
+.hero h1{font-size:clamp(2.15rem,7vw,3.5rem);margin-bottom:1rem}
+.hero .lead{font-size:1.22rem;color:var(--texto-suave);margin-bottom:1.6rem}
+.hero .lead strong{color:var(--texto)}
+.selos-confianca{list-style:none;display:flex;flex-wrap:wrap;gap:.55rem 1.4rem;
+  margin-top:1.5rem;color:var(--texto-suave);font-size:1rem}
+.selos-confianca li::before{content:"✓ ";color:var(--ouro-claro);font-weight:800}
+.hero-figura{position:relative}
+.hero-figura img{border-radius:28px;box-shadow:var(--sombra);width:100%}
+.hero-figura figcaption{text-align:center;color:var(--texto-suave);
+  font-size:.95rem;margin-top:.8rem}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2.4rem}
+.numero{background:rgba(255,255,255,.05);border:1px solid rgba(232,180,74,.3);
+  border-radius:var(--raio);padding:1rem .5rem;text-align:center}
+.numero b{display:block;font-family:Georgia,serif;font-size:clamp(1.5rem,5vw,2.2rem);color:var(--ouro-claro)}
+.numero span{font-size:.92rem;color:var(--texto-suave)}
+
+/* seções claras */
+.clara{background:var(--papel);color:var(--escuro)}
+.clara .sub{color:var(--escuro-suave)}
+.grade{display:grid;gap:1.1rem}
+@media(min-width:700px){.grade{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1020px){.grade.tres{grid-template-columns:repeat(3,1fr)}}
+.cartao{background:#fff;border:1px solid #eadfc4;border-radius:var(--raio);
+  padding:1.6rem 1.5rem;box-shadow:0 8px 24px rgba(90,70,20,.08)}
+.cartao .icone{font-size:1.9rem;line-height:1;margin-bottom:.7rem}
+.cartao h3{font-size:1.32rem;margin-bottom:.45rem}
+.cartao p{color:var(--escuro-suave);font-size:1.02rem}
+
+/* leitor de voz */
+.voz{background:linear-gradient(180deg,var(--noite),var(--noite-3))}
+.voz .wrap{display:grid;gap:2.4rem;align-items:center}
+@media(min-width:900px){.voz .wrap{grid-template-columns:1fr 1fr}}
+.voz h2{text-align:left}
+.voz .sub{text-align:left;margin-inline:0}
+.lista{list-style:none;display:grid;gap:.9rem;font-size:1.08rem}
+.lista li{padding-left:2rem;position:relative;color:var(--texto-suave)}
+.lista li strong{color:var(--texto)}
+.lista li::before{content:"♪";position:absolute;left:0;top:0;color:var(--ouro-claro);
+  font-weight:800;font-size:1.25rem;line-height:1.4}
+.celular{max-width:340px;margin-inline:auto;width:100%;background:#0a0f22;
+  border:3px solid #2b3a66;border-radius:38px;padding:1.1rem 1.1rem 1.4rem;
+  box-shadow:var(--sombra)}
+.celular .entalhe{width:110px;height:6px;border-radius:99px;background:#2b3a66;margin:0 auto 1rem}
+.tela{background:var(--creme);color:var(--escuro);border-radius:24px;padding:1.3rem 1.2rem}
+.tela .ref{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+  color:#9a6a12;font-weight:800;margin-bottom:.5rem}
+.tela .versiculo{font-family:Georgia,serif;font-size:1.28rem;line-height:1.55}
+.tela .versiculo mark{background:#ffe9a8;border-radius:4px;padding:0 .15em}
+.reprodutor{margin-top:1.1rem;background:#fff;border:1px solid #eadfc4;
+  border-radius:16px;padding:.9rem 1rem;display:flex;align-items:center;gap:.9rem}
+.play{width:52px;height:52px;flex:0 0 52px;border-radius:50%;border:0;
+  background:linear-gradient(180deg,var(--ouro-claro),var(--ouro));color:#2a1c05;
+  font-size:1.25rem;cursor:pointer}
+.reprodutor .info{font-size:.95rem;line-height:1.4;color:var(--escuro-suave)}
+.reprodutor .info b{color:var(--escuro)}
+.legenda-tela{text-align:center;color:var(--texto-suave);font-size:.92rem;margin-top:.9rem}
+
+/* como funciona */
+.passos{display:grid;gap:1.1rem;counter-reset:passo}
+@media(min-width:860px){.passos{grid-template-columns:repeat(4,1fr)}}
+.passo{background:rgba(255,255,255,.05);border:1px solid rgba(232,180,74,.3);
+  border-radius:var(--raio);padding:1.6rem 1.4rem}
+.passo::before{counter-increment:passo;content:counter(passo);
+  display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(180deg,var(--ouro-claro),var(--ouro));color:#2a1c05;
+  font-family:Georgia,serif;font-weight:800;font-size:1.35rem;margin-bottom:1rem}
+.passo h3{font-size:1.25rem;margin-bottom:.4rem}
+.passo p{color:var(--texto-suave);font-size:1.01rem}
+
+/* oferta */
+.oferta{background:radial-gradient(800px 420px at 50% 0%,#1d3a7d 0%,transparent 65%),var(--noite)}
+.caixa-oferta{max-width:620px;margin-inline:auto;background:linear-gradient(180deg,#10234e,#0b1a3c);
+  border:2px solid rgba(232,180,74,.65);border-radius:28px;padding:2.4rem 1.8rem;
+  text-align:center;box-shadow:var(--sombra)}
+.caixa-oferta h2{margin-bottom:.4rem}
+.inclui{list-style:none;text-align:left;max-width:430px;margin:1.4rem auto;
+  display:grid;gap:.65rem;font-size:1.06rem;color:var(--texto-suave)}
+.inclui li::before{content:"✓ ";color:var(--ouro-claro);font-weight:800}
+.preco-rotulo{color:var(--texto-suave);font-size:1rem;margin-top:1.2rem}
+.preco{font-family:Georgia,serif;font-size:clamp(2.4rem,9vw,3.4rem);
+  color:var(--ouro-claro);line-height:1.15;margin:.2rem 0 1.4rem}
+.nota{color:var(--texto-suave);font-size:.98rem;margin-top:1.1rem}
+
+/* perguntas */
+.perguntas{max-width:780px;margin-inline:auto;display:grid;gap:.9rem}
+details{background:#fff;border:1px solid #eadfc4;border-radius:16px;padding:0 1.4rem}
+summary{cursor:pointer;font-weight:700;font-size:1.12rem;padding:1.15rem 0;
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:#9a6a12;font-weight:800}
+details[open ] summary::after{content:"–"}
+details p{padding:0 0 1.25rem;color:var(--escuro-suave)}
+
+/* final e rodapé */
+.final{text-align:center;background:linear-gradient(180deg,var(--noite-3),var(--noite))}
+.final .versiculo-final{font-family:Georgia,serif;font-size:clamp(1.35rem,4.6vw,1.8rem);
+  max-width:720px;margin:0 auto .6rem;line-height:1.5}
+.final .ref{color:var(--ouro-claro);margin-bottom:2rem}
+footer{border-top:1px solid rgba(232,180,74,.25);padding:2rem 0 7.5rem;
+  color:var(--texto-suave);font-size:.98rem;text-align:center}
+@media(min-width:760px){footer{padding-bottom:2.5rem}}
+
+/* botão fixo no celular */
+.barra-compra{position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:rgba(7,20,46,.96);border-top:1px solid rgba(232,180,74,.45);
+  padding:.75rem 4% calc(.75rem + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:1rem}
+.barra-compra .valor{line-height:1.25;font-size:.92rem;color:var(--texto-suave)}
+.barra-compra .valor b{display:block;font-family:Georgia,serif;font-size:1.35rem;color:var(--ouro-claro)}
+.barra-compra .btn{flex:1;padding:.95rem 1rem}
+@media(min-width:760px){.barra-compra{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap">
+    <img src="assets/biblia-hero.jpg" alt="" width="44" height="44">
+    <p class="marca">Mensagem de Fé Diária<small>Bíblia Sagrada Offline</small></p>
+    <a class="btn pequeno" href="#oferta" data-checkout>Quero a minha</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ABERTURA -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="selo">📖 Bíblia completa · Offline · Áudio integrado</p>
+        <h1>Leia ou <span class="ouro">ouça a Bíblia</span>, sem internet e sem propagandas</h1>
+        <p class="lead">A <strong>Bíblia Sagrada completa</strong> no seu celular Android,
+        com <strong>leitor de voz em português</strong>. Perfeita para o momento de oração,
+        para ouvir descansando, no caminho, ou quando os olhos estão cansados.</p>
+        <a class="btn grande" href="#oferta" data-checkout>Quero minha Bíblia offline</a>
+        <ul class="selos-confianca">
+          <li>Sem propagandas</li>
+          <li>Sem cadastro e sem login</li>
+          <li>Funciona sem internet</li>
+        </ul>
+        <div class="numeros" aria-label="A Bíblia completa em números">
+          <div class="numero"><b>66</b><span>livros</span></div>
+          <div class="numero"><b>1.189</b><span>capítulos</span></div>
+          <div class="numero"><b>31.106</b><span>versículos</span></div>
+        </div>
+      </div>
+      <figure class="hero-figura">
+        <img src="assets/biblia-hero.jpg" width="900" height="900" fetchpriority="high"
+             alt="Bíblia aberta e luminosa sob um céu noturno estrelado, com uma pomba branca voando acima e montanhas ao fundo">
+        <figcaption>“Lâmpada para os meus pés é tua palavra, e luz, para o meu caminho.” — Salmos 119:105</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FUNCIONALIDADES -->
+  <section class="clara" aria-labelledby="titulo-funcoes">
+    <div class="wrap">
+      <h2 id="titulo-funcoes">Tudo o que você precisa para meditar na Palavra</h2>
+      <p class="sub">Tradução <strong>Almeida Corrigida Fiel (ACF)</strong>, completa,
+      de Gênesis a Apocalipse, guardada dentro do aplicativo.</p>
+      <div class="grade tres">
+        <article class="cartao">
+          <p class="icone" aria-hidden="true">🔊</p>
+          <h3>Leitor de voz em português</h3>
+          <p>Ouça o capítulo inteiro ou só os versículos que escolher, com a palavra
+          destacada na tela enquanto é lida.</p>
+        </article>
+        <article class="cartao">
+          <p class="icone" aria-hidden="true">📴</p>
+          <h3>100% offline</h3>
+          <p>Depois de instalado, funciona sem internet: no sítio, na viagem,
+          no modo avião. Sem propaganda interrompendo sua leitura.</p>
+        </article>
+        <article class="cartao">
+          <p class="icone" aria-hidden="true">🌅</p>
+          <h3>Versículo do dia</h3>
+          <p>Comece o dia com uma palavra de fé e compartilhe com quem você ama
+          com um toque.</p>
+        </article>
+        <article class="cartao">
+          <p class="icone" aria-hidden="true">🔖</p>
+          <h3>Continue de onde parou</h3>
+          <p>O aplicativo lembra sua última leitura e mostra seu progresso,
+          capítulo a capítulo, livro a livro.</p>
+        </article>
+        <article class="cartao">
+          <p class="icone" aria-hidden="true">⭐</p>
+          <h3>Favoritos e destaques</h3>
+          <p>Guarde os versículos que falam ao seu coração e destaque em
+          5 cores, como numa Bíblia de papel.</p>
+        </article>
+        <article class="cartao">
+          <p class="icone" aria-hidden="true">🔎</p>
+          <h3>Busca rápida</h3>
+          <p>Encontre qualquer palavra ou frase na Bíblia inteira em segundos,
+          mesmo sem internet.</p>
+        </article>
+        <article class="cartao">
+          <p class="icone" aria-hidden="true">👀</p>
+          <h3>Leitura confortável</h3>
+          <p>4 tamanhos de letra, até bem grande, e 3 temas: claro, sépia
+          (como papel antigo) e noturno, para ler à noite sem cansar a vista.</p>
+        </article>
+        <article class="cartao">
+          <p class="icone" aria-hidden="true">🔒</p>
+          <h3>Sem cadastro, sem login</h3>
+          <p>Abriu, leu. Nada de criar conta, senha ou e-mail para usar a sua Bíblia.</p>
+        </article>
+        <article class="cartao">
+          <p class="icone" aria-hidden="true">📱</p>
+          <h3>Feita para Android</h3>
+          <p>Funciona em celulares Android 7 ou mais novo, ocupando pouco
+          espaço no aparelho.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEITOR DE VOZ -->
+  <section class="voz" aria-labelledby="titulo-voz">
+    <div class="wrap">
+      <div>
+        <h2 id="titulo-voz">Não quer ler? <span class="ouro">É só ouvir.</span></h2>
+        <p class="sub">O leitor de voz integrado lê a Bíblia para você, em português,
+        com calma — como uma companhia no seu momento com Deus.</p>
+        <ul class="lista">
+          <li><strong>Capítulo inteiro ou só a seleção:</strong> você escolhe o que ouvir.</li>
+          <li><strong>Continua sozinho:</strong> ao terminar, ele avança para o próximo capítulo.</li>
+          <li><strong>Na sua velocidade:</strong> de 0,5x bem devagar até 3x, do seu jeito.</li>
+          <li><strong>Acompanhe com os olhos:</strong> a palavra que está sendo lida fica destacada.</li>
+          <li><strong>Tela apagada, leitura continua:</strong> ouça deitado, caminhando ou trabalhando, com controles na notificação.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="celular" role="img"
+             aria-label="Representação da tela de leitura do aplicativo, mostrando o Salmo 23 com o reprodutor de voz embaixo">
+          <div class="entalhe" aria-hidden="true"></div>
+          <div class="tela" aria-hidden="true">
+            <p class="ref">Salmos · Capítulo 23</p>
+            <p class="versiculo"><mark>O Senhor é o meu pastor;</mark> nada me faltará.
+            Deitar-me faz em verdes pastos, guia-me mansamente a águas tranquilas.</p>
+            <div class="reprodutor">
+              <span class="play">▶</span>
+              <p class="info"><b>Leitor de voz</b><br>Salmos 23 · velocidade 1x</p>
+            </div>
+          </div>
+        </div>
+        <p class="legenda-tela">Representação da tela de leitura com o leitor de voz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section aria-labelledby="titulo-como">
+    <div class="wrap">
+      <h2 id="titulo-como">Como funciona</h2>
+      <p class="sub">Simples, do começo ao fim — pensado para quem não é
+      acostumado com tecnologia.</p>
+      <div class="passos">
+        <article class="passo">
+          <h3>Faça sua compra</h3>
+          <p>Toque no botão desta página e conclua a compra com segurança.</p>
+        </article>
+        <article class="passo">
+          <h3>Receba o acesso</h3>
+          <p>Você recebe as instruções para baixar e instalar o aplicativo
+          no seu celular Android.</p>
+        </article>
+        <article class="passo">
+          <h3>Instale em minutos</h3>
+          <p>Siga o passo a passo simples de instalação. Não precisa criar
+          conta nem fazer login.</p>
+        </article>
+        <article class="passo">
+          <h3>Leia e ouça offline</h3>
+          <p>A Bíblia completa fica no seu aparelho: leia ou ouça quando
+          quiser, mesmo sem internet.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section class="oferta" id="oferta" aria-labelledby="titulo-oferta">
+    <div class="wrap">
+      <div class="caixa-oferta">
+        <h2 id="titulo-oferta">Sua Bíblia Sagrada Offline</h2>
+        <p class="sub" style="margin-bottom:0">Do canal <strong>Mensagem de Fé Diária</strong>,
+        para acompanhar você todos os dias.</p>
+        <ul class="inclui">
+          <li>Bíblia completa ACF: 66 livros e 31.106 versículos</li>
+          <li>Leitor de voz em português integrado</li>
+          <li>100% offline, sem propagandas e sem login</li>
+          <li>Versículo do dia, favoritos, destaques e busca</li>
+          <li>Temas claro, sépia e noturno · letras grandes</li>
+        </ul>
+        <p class="preco-rotulo">Investimento único de apenas</p>
+        <p class="preco" data-preco>R$ 19,90</p>
+        <a class="btn grande" href="#oferta" data-checkout>Quero minha Bíblia agora</a>
+        <p class="nota">Aplicativo para celular Android (versão 7 ou mais nova).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS FREQUENTES -->
+  <section class="clara" aria-labelledby="titulo-perguntas">
+    <div class="wrap">
+      <h2 id="titulo-perguntas">Perguntas frequentes</h2>
+      <p class="sub">Respostas diretas, sem letras miúdas.</p>
+      <div class="perguntas">
+        <details>
+          <summary>Precisa de internet para usar?</summary>
+          <p>Para ler e ouvir, não. A Bíblia inteira fica guardada dentro do
+          aplicativo, então ele funciona 100% offline depois de instalado.
+          Você só precisa de internet para baixar e instalar o aplicativo.</p>
+        </details>
+        <details>
+          <summary>Tem propaganda dentro do aplicativo?</summary>
+          <p>Não. Não há anúncios, nem compras dentro do aplicativo, nem
+          cadastro ou login. É só abrir e meditar na Palavra, sem interrupções.</p>
+        </details>
+        <details>
+          <summary>Funciona no meu celular?</summary>
+          <p>O aplicativo é para celulares <strong>Android</strong>, na versão 7 ou
+          mais nova — a maioria dos celulares Android atuais. Ele não funciona
+          em iPhone.</p>
+        </details>
+        <details>
+          <summary>Qual é a tradução da Bíblia?</summary>
+          <p>É a <strong>Almeida Corrigida Fiel (ACF)</strong>, completa: 66 livros,
+          1.189 capítulos e 31.106 versículos, de Gênesis a Apocalipse.</p>
+        </details>
+        <details>
+          <summary>Como funciona o leitor de voz?</summary>
+          <p>Ele usa a voz em português do próprio celular para ler os capítulos
+          para você. Dá para ouvir o capítulo inteiro ou só os versículos
+          escolhidos, ajustar a velocidade e continuar ouvindo com a tela
+          apagada. Em alguns celulares, pode ser necessário baixar o pacote de
+          voz em português uma única vez nas configurações do Android.</p>
+        </details>
+        <details>
+          <summary>Preciso criar conta ou senha?</summary>
+          <p>Não. O aplicativo não pede cadastro, e-mail nem login. Seus
+          favoritos e destaques ficam guardados no seu próprio aparelho.</p>
+        </details>
+        <details>
+          <summary>Sou mais velho e tenho dificuldade com celular. Vou conseguir usar?</summary>
+          <p>Sim. O aplicativo foi feito para ser simples: letras grandes,
+          botões claros e a opção de simplesmente apertar o play e ouvir.
+          E a instalação vem com instruções passo a passo.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAMADA FINAL -->
+  <section class="final" aria-labelledby="titulo-final">
+    <div class="wrap">
+      <h2 id="titulo-final" class="ouro" style="font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase;font-family:inherit">Uma palavra para você</h2>
+      <p class="versiculo-final">“Não to mandei eu? Esforça-te e tem bom ânimo;
+      não pasmes, nem te espantes, porque o Senhor, teu Deus, é contigo,
+      por onde quer que andares.”</p>
+      <p class="ref">Josué 1:9</p>
+      <a class="btn grande" href="#oferta" data-checkout>Quero minha Bíblia offline</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Mensagem de Fé Diária</strong> · Bíblia Sagrada Offline para Android</p>
+    <p>Tradução Almeida Corrigida Fiel (ACF) · Sem propagandas · Sem login · Leitor de voz em português</p>
+  </div>
+</footer>
+
+<!-- Botão de compra fixo (celular) -->
+<div class="barra-compra">
+  <p class="valor">Bíblia Offline<b data-preco>R$ 19,90</b></p>
+  <a class="btn" href="#oferta" data-checkout>Quero a minha</a>
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO DA OFERTA — Junior, é só preencher aqui:
+   - preco: o valor que vai aparecer na página (ex.: 'R$ 9,90')
+   - checkoutUrl: o link da página de pagamento
+   Enquanto checkoutUrl for '#', os botões levam para a
+   seção da oferta nesta mesma página.
+   ============================================================ */
+const CONFIG = {
+  preco: 'R$ 19,90',
+  checkoutUrl: 'https://pay.cakto.com.br/gnppigc_1548069'
+};
+
+document.querySelectorAll('[data-preco]').forEach(function (el) {
+  el.textContent = CONFIG.preco;
+});
+if (CONFIG.checkoutUrl && CONFIG.checkoutUrl !== '#') {
+  document.querySelectorAll('[data-checkout]').forEach(function (el) {
+    el.href = CONFIG.checkoutUrl;
+    el.rel = 'noopener';
+  });
+}
+</script>
+</body>
+</html>
